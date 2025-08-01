@@ -1,0 +1,144 @@
+#include<iostream>
+using namespace std;
+class student
+{
+    private:
+  string name;
+  int roll;
+  float marks;
+    public:
+ student(){  // constuctor
+     name="";
+     marks=0.0;
+     roll=-1;
+ }
+ 
+    void setname(string n)
+    {
+        name = n;
+    }
+    string getname()
+    {
+        return name;
+    }
+    void setroll(int r)
+    {
+        roll = r;
+    }
+    int getroll()
+    {
+        return roll;
+    }
+    void setmarks(float m)
+    {
+        marks = m;
+    }
+    float getmarks()
+    {
+        return marks;
+    }
+    void input()
+    {
+        string n;
+        int r;
+        float m;
+  cout<<"ENTER Roll No: ";
+  cin>>r;
+  cin.ignore();
+  cout<<"Enter Name: ";
+  getline(cin,n);
+  cout<<"Enter Marks: ";
+  cin>>m;
+  setname(n);
+  setroll(r);
+  setmarks(m);
+    }
+    void display()
+    {
+        cout<<"Roll No: "<<getroll()<<endl;
+        cout<<"Name: "<<getname()<<endl;
+        cout<<"Marks: "<<getmarks()<<endl;
+    cout<<"-----------------------------"<<endl;
+        
+    }
+};
+
+int main()
+{
+ const int max=2;
+ int count=0;
+ int choice;
+    student s[max];
+    cout<<"---------------------------------"<<endl;
+
+    do {
+        cout << "\n========= Student Menu =========" << endl;
+        cout << "1. Add Student" << endl;
+        cout << "2. Display All Students" << endl;
+        cout << "3. Search Student by Roll No" << endl;
+        cout << "4. Exit" << endl;
+        cout << "Enter your choice: ";
+        cin >> choice;
+        cin.ignore();
+switch(choice)
+{
+case 1:
+  if(count<max)
+  {
+      int i=0;
+      i++;
+      cout<<"Enter Detail of Student >> "<<i<<" <<"<<endl;
+      s[count].input();
+      count++;
+  }else{
+      cout<<"--------------------------"<<endl;
+  cout<<"Student Limit Reached!!!"<<endl;
+  cout<<"----------------------------"
+      
+  }
+ break;
+ case 2:
+    if(count==0)
+    {
+        cout<<"NO Student Display!!!"<<endl;
+    }else{
+    cout<<"=============================="<<endl;
+    cout<<"-------Students-Record--------"<<endl;
+    cout<<"=============================="<<endl;
+    for(int i=0;i<count;i++)
+    {
+        s[i].display();
+    }    
+    }
+        break;
+    case 3:
+{    bool found = false;
+    int S_roll;
+    cout<<"Enter Roll Number to Search: ";
+    cin>>S_roll;
+   for(int i=0;i<count;i++)
+   {
+    if(s[i].getroll()==S_roll)
+    {
+        found = true;
+        cout<<"Student Found!!!"<<endl;
+        cout<<"-----------------------------"<<endl;
+        s[i].display();
+        break;
+    }
+    }if(!found){
+        cout<<"Student Not Found!!!"<<endl;
+        found = false;
+    }
+    break;
+}
+    case 4:
+    cout<<"Exiting The Program!!!"<<endl;
+    break;
+    default:
+    cout<<"Invalid Choice!!! Please Try Again"<<endl;
+}
+}while(choice!=4);
+    
+    return 0;
+}
